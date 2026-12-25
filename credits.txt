@@ -8,4 +8,8 @@ Sons utilises (tous en CC0, domaine public) :
 - Eau, interrupteurs, bips, effets retro : packs CC0 reunis dans lavenderdotpet/CC0-Public-Domain-Sounds
 - Loquet, porte, jingles 8-bit : Kenney, kenney.nl
 - Telephone (sonnerie, decrocher, raccrocher) : Joseph Sardin, "Dial Phone #1", bigsoundbank.com
-Police : Press Start 2P (OFL), Special Elite (Apache 2.0), VT323 (OFL)
+Police : Press Start 2P (OFL), Special Elite (Apache 2.0), VT323 (OFL), Caveat (OFL)
+
+Fil rouge (pro.html)
+Police : Schibsted Grotesk, licence OFL
+Logos des cubes : Simple Icons (CC0) et Devicon (MIT). Les logos appartiennent à leurs marques.
