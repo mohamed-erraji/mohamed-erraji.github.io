@@ -237,7 +237,7 @@ const sous=(x,y,m)=>{if(!VB)return null;let o=OBJ.filter(o=>o.vis()&&dedans(o.q,
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);tire={x:e.clientX,y:e.clientY,by:but.y,bp:but.p,id:e.pointerId};bouge=0};
 cv.onpointermove=e=>{if(e.pointerType==='mouse')souris={x:e.clientX,y:e.clientY};if(tire&&tire.id===e.pointerId){const mx=e.clientX-tire.x,my=e.clientY-tire.y;bouge=Math.max(bouge,Math.hypot(mx,my));if(bouge>7&&!zo&&!PCon&&etape==='libre'){if(vol){vol=null;tire.by=but.y=cam.y;tire.bp=but.p=cam.p;tire.x=e.clientX;tire.y=e.clientY;return}cv.classList.add('tire');const k=cam.f/innerHeight;but.y=tire.by+mx*k*1.15;but.p=tire.bp+my*k*1.0;vise=null;cache()}}};
 cv.onpointerup=e=>{const clic=tire&&bouge<8;tire=null;cv.classList.remove('tire');if(!clic||vol&&vol.t<.8)return;if(zo)return fermerZoom();const doigt=e.pointerType!=='mouse',o=sous(e.clientX,e.clientY,doigt);if(o){vise=o;o.act?o.act(o):montrer(o)}else cache()};
-cv.onpointercancel=()=>{tire=null;cv.classList.remove('tire')};document.addEventListener('pointerleave',()=>souris=null);document.documentElement.addEventListener('mouseleave',()=>{souris=null;vise=null;cache()});
+cv.onpointercancel=()=>{tire=null;cv.classList.remove('tire')};document.addEventListener('pointerleave',()=>souris=null);document.documentElement.addEventListener('mouseleave',()=>{souris=null;vise=null;if(!zo)cache()});
 /* ---------- dessin ---------- */
 function uv(P){gl.useProgram(P.P);gl.uniform3fv(P.F,VB.F);gl.uniform3fv(P.D,VB.D);gl.uniform3fv(P.U,VB.U);gl.uniform2fv(P.T,VB.T)}
 function lie(P,l){l.forEach(([n,t],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(P[n],i)})}
