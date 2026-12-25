@@ -1,0 +1,11 @@
+Sons utilises (tous en CC0, domaine public) :
+- Neon, moniteur : NazdyNate, Electromagnetic Sounds (Abstraction / Ben Burnes)
+- Aeration, ventilateur, mecanismes, musique "Dusty Cartridges" : Ben Burnes (Abstraction), abstractionmusic.com
+- Cave et gouttes d'eau : "Dripping water loop", OpenGameArt
+- Souris : "Mouse Imitation" (AntumDeluge) et "Squeaky Rat" (qubodup), OpenGameArt
+- Lecteur de disquette : "Amiga 600 floppy drive sounds" (asie), OpenGameArt
+- Disque dur : "Electronic device loop" (qubodup), OpenGameArt
+- Eau, interrupteurs, bips, effets retro : packs CC0 reunis dans lavenderdotpet/CC0-Public-Domain-Sounds
+- Loquet, porte, jingles 8-bit : Kenney, kenney.nl
+- Telephone (sonnerie, decrocher, raccrocher) : Joseph Sardin, "Dial Phone #1", bigsoundbank.com
+Police : Press Start 2P (OFL), Special Elite (Apache 2.0), VT323 (OFL)
