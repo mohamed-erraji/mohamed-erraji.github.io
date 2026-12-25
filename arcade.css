@@ -1,7 +1,7 @@
 /* L'interieur du PC : une borne d'arcade */
 #pc{--a:#49c5c0;position:fixed;inset:0;z-index:6;background:#05090b;color:#d9e6e3;font:22px/1.42 VT,monospace;opacity:0;visibility:hidden;overflow:hidden;user-select:text;-webkit-user-select:text}
 #pc.on{opacity:1;visibility:visible}
-#boot{display:none}#pc #boot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:5;display:none;background:#04090b;cursor:progress}#pc #boot.on{display:block;animation:arrive .16s}@keyframes arrive{0%{filter:brightness(2.2)}100%{filter:none}}
+#boot{display:none}#pc #boot{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:5;display:none;background:#04090b;cursor:progress}#pc #boot.on{display:block;animation:arrive .16s}@keyframes arrive{0%{filter:brightness(2.2)}100%{filter:none}}
 #pc::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.17) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 62%,rgba(0,0,0,.5) 100%)}
 #pc h1,#pc h2,#pc h3,#pc .ps{font-family:PS,monospace;font-weight:400;line-height:1.35}
 #pc button,#pc a.bt{font:inherit;color:inherit;cursor:pointer}

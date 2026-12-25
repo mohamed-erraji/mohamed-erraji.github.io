@@ -28,11 +28,11 @@ button,a{font:inherit;color:inherit}
 #cvreel .barre button,#cvreel .barre a{font:inherit;color:#fff;background:#3f464b;border:0;border-radius:6px;padding:11px 15px;min-height:44px;cursor:pointer;text-decoration:none}#cvreel .barre a{background:#1f6feb}
 #cvreel .feuille{position:relative;width:min(940px,calc(100% - 24px));margin:22px auto 48px;box-shadow:0 8px 40px rgba(0,0,0,.5)}#cvreel img{display:block;width:100%;height:auto}#cvreel .feuille a{position:absolute}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
-</style><link rel="stylesheet" href="arcade.css?v=8d481199"></head><body>
+</style><link rel="stylesheet" href="arcade.css?v=c7ab0138"></head><body>
 <canvas id="c" role="img" aria-label="Un bureau d'enquêteur dans le noir, éclairé par une lampe"></canvas><div id="ombre"></div><div class="vh"><h1>Mohamed Erraji, développeur</h1><p>Mohamed Erraji est étudiant en 3e année à EPITECH Marseille. Il cherche un stage de développeur de 4 à 5 mois, entre mars et août 2027, à Marseille ou à Aix. Ses projets : R-Type (C++), MyTorch (Python), Raytracer (C++), AREA (TypeScript, React, Fastify), Part-time (Three.js) et Bloodhound.</p></div><div id="dit" role="status" class="vh"></div>
 <div id="clavier" class="sr"></div>
 <button class="b" id="retour" hidden>Retour</button>
-<div id="haut"><button class="b" id="son" hidden aria-pressed="true">Couper le son</button></div>
+<div id="haut"><button class="b" id="plein" hidden>Plein écran</button><button class="b" id="son" hidden aria-pressed="true">Couper le son</button></div>
 <nav id="nav" hidden aria-label="Se tourner vers"><button data-v="gauche">Projets</button><button data-v="face">Profil</button><button data-v="droite">Casiers</button></nav>
 <section id="info" aria-live="polite"></section>
 <section id="pc" aria-label="Son ordinateur, ses projets" inert></section>
@@ -209,7 +209,7 @@ let FIN=calme?.2:4.5,fois=0;
 function ecranTex(t){if(!pcV&&t-offT>1500)return false;if(t-ecranVu>60&&(!PCon||BO.classList.contains('on')||!$('#pc').classList.contains('on'))){ecranVu=t;dessineEcran(t);gl.activeTexture(gl.TEXTURE7);if(!X.ecran){X.ecran=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,X.ecran);for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}else gl.bindTexture(gl.TEXTURE_2D,X.ecran);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB8,gl.RGB,gl.UNSIGNED_BYTE,BO);gl.generateMipmap(gl.TEXTURE_2D)}return!!X.ecran}
 /* un seul clic : il demarre, et le chargement nous aspire dedans */
 let minPC=[];const plusTard=(f,ms)=>minPC.push(setTimeout(f,ms));
-function entrerPC(){if(PCon)return;audio();if(TEL.on)taire(true);PCon=true;libre={y:cam.y,p:cam.p};cache();$('#nav').hidden=true;const z=tenir(Q.ecran,.94,true),neuf=!pcV,t=performance.now(),el=$('#pc');minPC.forEach(clearTimeout);minPC=[];
+function entrerPC(){if(PCon)return;audio();if(TEL.on)taire(true);PCon=true;libre={y:cam.y,p:cam.p};cache();$('#nav').hidden=true;const z=tenir(Q.ecran,.97),neuf=!pcV,t=performance.now(),el=$('#pc');minPC.forEach(clearTimeout);minPC=[];
  if(neuf){el.classList.remove('coupe');ecranVu=0;pcV=1;t0PC=t;if(fois++&&!calme)FIN=2.9;jouer('demarre',.5,{az:100,vit:fois>1?1.35:1});son&&son.ventilo&&son.ventilo.gain.setTargetAtTime(.16,son.c.currentTime+.5,.9);suitePC=calme?[[t,1]]:[[t+240,1.15],[t+320,.12],[t+600,.5],[t+680,.25],[t+900,.9],[t+960,.75],[t+1300,1]];pcC=0}
  const loin=neuf&&!calme;plusTard(()=>voler(z.y,z.p,z.f,loin?FIN*600:900),loin?420:0);plusTard(()=>dehorsDedans(true,loin?.55:.2),loin?FIN*380:150);
  plusTard(()=>{BO.classList.add('on');el.classList.add('on');el.inert=false;$('#clavier').inert=true},calme?0:loin?FIN*600+400:800);
@@ -224,6 +224,8 @@ function ouvrirCV(){CVon=true;const e=$('#cvreel'),i=$('#cvimg');if(!i.src)i.src
 function fermerCV(){if(!CVon)return;CVon=false;$('#cvreel').classList.remove('on');$('#cvreel').inert=true;$('#clavier').inert=false;fermerZoom()}
 $('#cvfermer').onclick=fermerCV;
 $('#retour').onclick=()=>fermerZoom();document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>tourner(b.dataset.v));
+/* plein ecran : cache quand le navigateur ne sait pas le faire (iPhone) */
+{const b=$('#plein'),d=document,el=d.documentElement,ouvrir=el.requestFullscreen||el.webkitRequestFullscreen,oui=()=>d.fullscreenElement||d.webkitFullscreenElement;if(ouvrir&&(d.fullscreenEnabled||d.webkitFullscreenEnabled)){b.hidden=false;b.onclick=()=>{const q=oui()?(d.exitFullscreen||d.webkitExitFullscreen).call(d):ouvrir.call(el);q&&q.catch&&q.catch(()=>{});b.blur()};for(const e of['fullscreenchange','webkitfullscreenchange'])d.addEventListener(e,()=>b.textContent=oui()?'Réduire':'Plein écran')}}
 $('#son').onclick=()=>{audio();if(!son)return;muet=!muet;son.m.gain.setTargetAtTime(muet?0:1,son.c.currentTime,.03);$('#son').textContent=muet?'Remettre le son':'Couper le son';$('#son').setAttribute('aria-pressed',!muet)};
 document.addEventListener('visibilitychange',()=>son&&(document.hidden?son.c.suspend():son.c.resume()));
 addEventListener('keydown',e=>{if(e.key==='Escape')CVon?fermerCV():PCon?ARC.echap():fermerZoom();if(CVon||PCon||zo||etape!=='libre')return;if(e.key==='ArrowLeft'){vol=null;but.y+=14*R}if(e.key==='ArrowRight'){vol=null;but.y-=14*R}});
