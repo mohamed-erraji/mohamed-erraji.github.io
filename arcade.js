@@ -33,7 +33,7 @@ const PJ=[
  f:[['Quand','depuis novembre 2026'],['Langage','TypeScript'],['État','en cours']],
  m:['Tout le monde a de petites tâches à refaire à la main : prévenir quelqu\'un quand un mail arrive, créer un ticket, envoyer un rappel. AREA les fait à ta place, même quand ton ordinateur est éteint.','L\'interface ressemble à un ciel : chaque service est une étoile, et chaque automatisation est une constellation.'],
  e:[['Un déclencheur','Un mail arrive, une minuterie sonne, il se passe quelque chose sur GitHub.'],['Une condition','Par exemple : le mot « urgent » est dans l\'objet du mail. Sinon, on prend un autre chemin.'],['Une réaction','Envoyer un message Discord, répondre par mail, créer un ticket.'],['Tout tourne en arrière-plan','Le serveur garde une file de tâches et les exécute en arrière-plan. Tout est noté dans un journal.']],
- j:[['ciel','Compose ta constellation','Choisis une étoile à chaque étape, puis lance. C\'est un schéma animé, pas le vrai projet.']],i:[],
+ j:[['ciel','Compose ta constellation','Choisis une étoile à chaque étape, puis lance. C\'est un schéma animé, pas le vrai projet.']],i:[['i_ar1.webp','Le site, où on compose une automatisation, et l\'appli mobile',1]],
  l:[['Brancher des services extérieurs','Chacun a ses règles et ses droits d\'accès, et il peut tomber en panne.'],['Tester à chaque changement','Les tests se lancent tout seuls. Si quelque chose casse, il le voit tout de suite.'],['Choisir ses outils','Il a comparé plusieurs solutions avec de petits essais avant de décider.']],
  t:['TypeScript','Fastify','React','React Native','PostgreSQL','Prisma','Docker','GitHub Actions'],fin:'Le code et la démo arriveront quand le projet sera terminé.'},
 {id:'parttime',q:['Du foot et du jeu vidéo, on voit qu\'il a choisi un sujet qui lui plaît.','Le jeu n\'est pas fini, à suivre.'],n:'PART-TIME',c:'#7ed957',g:'Jeu 3D web',a:'Un jeu de foot arcade en 3D, dans le navigateur.',
@@ -49,7 +49,7 @@ const PJ=[
  f:[['Quand','octobre 2026'],['Domaine','réseau Windows d\'entreprise'],['Cadre','exercice autorisé, à l\'école']],
  m:['Le but est de comprendre comment un réseau d\'entreprise est construit, et ce qui peut le rendre fragile.','Le dossier ne contient ni la méthode ni les réponses : l\'exercice sert encore à d\'autres étudiants.'],
  e:[['Observer','Dessiner la carte du réseau : les postes, les serveurs, les comptes.'],['Comprendre','Voir qui a le droit de faire quoi, et ce qui est relié à quoi.'],['Expliquer','Présenter clairement les risques et comment les corriger.']],
- j:[['carte','La carte dans le noir','Promène-toi sur la carte pour révéler ce qui est relié. Un dessin, pas un vrai réseau.']],i:[],
+ j:[['carte','La carte dans le noir','Promène-toi sur la carte pour révéler ce qui est relié. Un dessin, pas un vrai réseau.']],i:[['i_bh1.webp','La carte des épreuves. Les noms sont cachés, pour les prochains étudiants',1]],
  l:[['Comprendre un réseau d\'entreprise','Il faut regarder comment les comptes et les machines sont reliés entre eux.'],['Faire attention aux droits','Un compte qui a trop de droits peut poser un problème à tout le réseau.'],['Présenter son travail','Il a dû expliquer les risques à l\'oral, et comment les corriger.']],
  t:['Active Directory','Linux','Windows Server'],fin:'Ce projet reste privé, par respect pour les prochains étudiants.'}];
 const ARC=(()=>{
